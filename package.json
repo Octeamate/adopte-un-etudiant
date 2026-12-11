@@ -1,0 +1,26 @@
+{
+  "name": "adopte-un-etudiant",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "sass scss/main.scss public/css/main.css --no-source-map",
+    "watch": "sass --watch scss/main.scss public/css/main.css --no-source-map"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Octeamate/adopte-un-etudiant.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Octeamate/adopte-un-etudiant/issues"
+  },
+  "homepage": "https://github.com/Octeamate/adopte-un-etudiant#readme",
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}
