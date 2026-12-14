@@ -5,6 +5,7 @@ declare(strict_types=1);
 use function App\Helpers\render;
 use App\Controllers\AuthController;
 use App\Controllers\RegisterController;
+use App\Controllers\ProjetController;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -14,8 +15,10 @@ $route = $_SERVER['REQUEST_METHOD'] . ' ' . ($_GET['page'] ?? 'accueil');
 
 $AuthController = new AuthController();
 $RegisterController = new RegisterController();
+$ProjetController = new ProjetController();
 match ($route) {
-        'GET accueil' => render('home/accueil', ['titre' => 'Accueil']),
+    'GET accueil' => render('home/accueil', ['titre' => 'Accueil']),
+    'GET galerie' => $ProjetController->galerie(),
     'GET login'   => $AuthController->showLogin(),
     'POST login'  => $AuthController->login(),
     'POST logout' => $AuthController->logout(),
