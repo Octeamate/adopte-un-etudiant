@@ -1,13 +1,26 @@
-<!DOCTYPE html>
+<?php
 
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adopte un étudiant – La Manu</title>
-    <link rel="stylesheet" href="css/main.css">
-</head>
-<body>
-    <h1>Adopte un étudiant</h1>
-</body>
-</html>
+declare(strict_types=1);
+
+use function App\Helpers\render;
+use App\Controllers\AuthController;
+use App\Controllers\RegisterController;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
+
+$route = $_SERVER['REQUEST_METHOD'] . ' ' . ($_GET['page'] ?? 'accueil');
+
+$AuthController = new AuthController();
+$RegisterController = new RegisterController();
+match ($route) {
+        'GET accueil' => render('home/accueil', ['titre' => 'Accueil']),
+    'GET login'   => $AuthController->showLogin(),
+    'POST login'  => $AuthController->login(),
+    'POST logout' => $AuthController->logout(),
+    'GET register'  => $RegisterController->show(),
+    'POST register' => $RegisterController->store(),
+
+    default       => render('errors/404', ['titre' => 'Page introuvable'], 404),
+};

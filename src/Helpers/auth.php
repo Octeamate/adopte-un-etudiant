@@ -1,39 +1,26 @@
 <?php
 
 declare(strict_types=1);
+use function App\Helpers\redirect;
 
-namespace App\Helpers;
-
-use App\Models\User;
-
-function is_logged_in(): bool
+function student_id(): ?int
 {
-    return isset($_SESSION['user_id']);
+    return $_SESSION['student_id'] ?? null;
 }
 
-function user_id(): ?int
-{
-    return $_SESSION['user_id'] ?? null;
-}
-
-function login_user(User $user): void
+function login_student(int $id): void
 {
     session_regenerate_id(true);
-    $_SESSION['user_id']  = $user->getId();
-    $_SESSION['user_nom'] = $user->getNom();
-    $_SESSION['user_role'] = $user->getRole();
+    $_SESSION['student_id'] = $id;
 }
 
-function logout_user(): void
+function logout_student(): void
 {
-    unset($_SESSION['user_id'], $_SESSION['user_nom'], $_SESSION['user_role']);
+    $_SESSION = [];
     session_regenerate_id(true);
 }
 
-
-function require_login(): void
+function require_login(): int
 {
-    if (!is_logged_in()) {
-        $_SESSION['apres_login'] = $_SERVER['REQUEST_URI']; 
-    }
+    return student_id() ?? redirect('?page=login');
 }

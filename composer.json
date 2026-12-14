@@ -16,8 +16,8 @@
             "src/Helpers/render.php",
             "src/Helpers/hydrate.php",
             "src/Helpers/security.php",
-            "src/Helpers/auth.php"
-        ]
-    }
-    }
+            "src/Helpers/auth.php",
+            "src/Helpers/upload.php"
+]
+}
 }

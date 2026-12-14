@@ -9,7 +9,7 @@ function render(string $view, array $donnees = [], int $code = 200): void
     extract($donnees);
 
     ob_start();
-    require __DIR__ . '/../views/' . $view . '.php';
+    require __DIR__ . '/../Views/' . $view . '.php';
     $content = ob_get_clean();
-    require __DIR__ . '/../views/layout.php';
+    require __DIR__ . '/../Views/layout.php';
 }
