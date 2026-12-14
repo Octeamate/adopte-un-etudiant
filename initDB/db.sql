@@ -80,3 +80,13 @@ CREATE TABLE besoin_competence (
     FOREIGN KEY (besoin_id) REFERENCES besoins(id) ON DELETE CASCADE,
     FOREIGN KEY (competence_id) REFERENCES competences(id) ON DELETE CASCADE
 );
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nom VARCHAR(100) NOT NULL,
+    entreprise VARCHAR(150) NOT NULL,
+    role ENUM('recruteur','admin') NOT NULL DEFAULT 'recruteur',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
