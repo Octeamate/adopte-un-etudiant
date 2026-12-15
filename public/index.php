@@ -9,6 +9,7 @@ use App\Controllers\FicheController;
 use App\Controllers\ProjetController;
 use App\Controllers\RegisterController;
 use App\Controllers\HomeController;
+use App\Controllers\WizardController;
 use function App\Helpers\render;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -24,10 +25,18 @@ $FicheController     = new FicheController();
 $DecouvrirController = new DecouvrirController();
 $ProjetController    = new ProjetController();
 $HomeController      = new HomeController();
+$WizardController    = new WizardController();
 
 match ($url) {
     'GET accueil'   => $HomeController->accueil(),
     'GET galerie'   => $ProjetController->galerie(),
+
+    'GET wizard'  => $WizardController->besoin(),
+    'POST wizard' => $WizardController->besoin(),
+    'POST wizard-disponibilite' => $WizardController->disponibilite(),
+    'POST wizard-retour' => $WizardController->retour(),
+    'POST wizard-retour-disponibilite' => $WizardController->retourDisponibilite(),
+
     'GET login'     => $AuthController->showLogin(),
     'POST login'    => $AuthController->login(),
     'POST logout'   => $AuthController->logout(),
