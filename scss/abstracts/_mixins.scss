@@ -1,0 +1,59 @@
+@use 'abstracts' as *;
+
+@mixin tablette {
+    @media (min-width: $ecran-tablette) {
+        @content;
+    }
+}
+
+@mixin desktop {
+    @media (min-width: $ecran-desktop) {
+        @content;
+    }
+}
+
+@mixin conteneur {
+    max-width: $largeur-max;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: $marge-page;
+    padding-right: $marge-page;
+}
+
+@mixin grille($colonnes, $ecart: $espace-m) {
+    display: grid;
+    grid-template-columns: repeat($colonnes, minmax(0, 1fr));
+    gap: $ecart;
+}
+
+@mixin ratio($largeur, $hauteur) {
+    display: block;
+    aspect-ratio: #{$largeur} / #{$hauteur};
+    overflow: hidden;
+    background: $couleur-fond-clair;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+@mixin titre($taille: $titre) {
+    font-size: $taille;
+    font-weight: $graisse-grasse;
+    line-height: 1.05;
+    letter-spacing: -.02em;
+}
+
+@mixin bande-tri {
+    content: '';
+    display: block;
+    height: $hauteur-bande;
+    background: linear-gradient(
+        to right,
+        $couleur-crea 0 33.33%,
+        $couleur-dev 33.33% 66.66%,
+        $couleur-market 66.66% 100%
+    );
+}

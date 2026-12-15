@@ -1,0 +1,23 @@
+@use '../abstracts/abstracts' as *;
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: $espace-xs;
+    font-size: $texte-petit;
+    font-weight: $graisse-moyenne;
+
+    &::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        flex: none;
+        background: $couleur-texte;
+    }
+
+    @each $nom, $couleur in $couleurs-specialites {
+        &--#{$nom}::before {
+            background: $couleur;
+        }
+    }
+}

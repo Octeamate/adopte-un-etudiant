@@ -1,0 +1,55 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.footer {
+    background: $couleur-texte;
+    color: $couleur-blanc;
+
+    &::before {
+        @include bande-tri;
+    }
+
+    &__contenu {
+        @include conteneur;
+        display: flex;
+        flex-direction: column;
+        gap: $espace-m;
+        padding-top: $espace-xl;
+        padding-bottom: $espace-xl;
+
+        @include desktop {
+            flex-direction: row;
+            align-items: center;
+            gap: $espace-xl;
+        }
+    }
+
+    &__logo img {
+        height: 26px;
+        width: auto;
+    }
+
+    &__nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $espace-s 28px;
+    }
+
+    &__lien {
+        color: rgba($couleur-blanc, .7);
+
+        &:hover {
+            color: $couleur-blanc;
+        }
+    }
+
+    &__texte {
+        margin: 0;
+        font-size: 14px;
+        color: rgba($couleur-blanc, .5);
+
+        @include desktop {
+            margin-left: auto;
+        }
+    }
+}

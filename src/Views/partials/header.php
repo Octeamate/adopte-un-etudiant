@@ -1,18 +1,20 @@
-<header>
-    <a href="?url=accueil"><img src="img/logo.png" alt="Logo TAKEON"></a>   
+<header class="header">
+    <div class="header__contenu">
+        <a href="?url=accueil" class="header__logo"><img src="img/logo.png" alt="TAKEON, accueil"></a>
 
-    <nav>
-        <a href="?url=decouvrir">Découvrir</a>
-        <a href="?url=galerie">Galerie</a>
-        <a href="?url=selection">Ma sélection</a>
+        <nav class="header__nav">
+            <a href="?url=decouvrir" class="header__lien">Découvrir</a>
+            <a href="?url=galerie" class="header__lien">Galerie</a>
+            <a href="?url=selection" class="header__lien">Ma sélection</a>
 
-        <?php if (student_id()): ?>
-            <a href="?url=compte">Mon compte</a>
-            <form method="post" action="?url=logout" style="display:inline">
-                <button type="submit">Se déconnecter</button>
-            </form>
-        <?php else: ?>
-            <a href="?url=login">Se connecter</a>
-        <?php endif; ?>
-    </nav>
+            <?php if (student_id()): ?>
+                <a href="?url=compte" class="header__lien">Mon compte</a>
+                <form method="post" action="?url=logout" class="header__form">
+                    <button type="submit" class="header__lien">Se déconnecter</button>
+                </form>
+            <?php else: ?>
+                <a href="?url=login" class="btn btn--contour btn--petit">Se connecter</a>
+            <?php endif; ?>
+        </nav>
+    </div>
 </header>

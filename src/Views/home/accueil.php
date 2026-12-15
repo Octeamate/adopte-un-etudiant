@@ -1,26 +1,30 @@
-<section>
-    <h1>Le bon talent,<br>en un swipe.</h1>
-    <p>Stages et alternances avec les B1·B2 de La Manu.</p>
+<section class="accueil">
+    <div class="accueil__texte">
+        <h1 class="accueil__titre">Le bon talent,<br>en un swipe.</h1>
+        <p class="accueil__intro">Stages et alternances avec les B1·B2 de La Manu.</p>
 
-    <p>
-        <a href="?url=decouvrir">Découvrir les talents →</a>
-        <a href="?url=galerie">J'ai un besoin précis</a>
-    </p>
+        <div class="accueil__boutons">
+            <a href="?url=decouvrir" class="btn btn--noir">Découvrir les talents →</a>
+            <a href="?url=galerie" class="btn btn--contour">J'ai un besoin précis</a>
+        </div>
+    </div>
 
     <?php if ($student): ?>
-        <a href="?url=etudiant&id=<?= $student->getId() ?>">
-            <img src="<?= e($student->getPhoto()) ?>" alt="<?= e($student->getPrenom()) ?>, étudiant·e en <?= e($student->getSpecialiteLabel()) ?>" width="300">
+        <a href="?url=etudiant&id=<?= $student->getId() ?>" class="accueil__photo">
+            <img src="<?= e($student->getPhoto()) ?>" alt="<?= e($student->getPrenom()) ?>, étudiant·e en <?= e($student->getSpecialiteLabel()) ?>">
         </a>
     <?php endif; ?>
 </section>
 
-<section>
+<section class="specialites">
     <?php foreach ($specialites as $cle => $label): ?>
-        <a href="?url=decouvrir&specialite=<?= e($cle) ?>">
-            <?php if ($projets[$cle]): ?>
-                <img src="<?= e($projets[$cle]->getImage()) ?>" alt="<?= e($projets[$cle]->getTitre()) ?>" width="200">
-            <?php endif; ?>
-            <span><?= e($label) ?></span>
+        <a href="?url=decouvrir&specialite=<?= e($cle) ?>" class="carte-spe">
+            <div class="carte-spe__image">
+                <?php if ($projets[$cle]): ?>
+                    <img src="<?= e($projets[$cle]->getImage()) ?>" alt="<?= e($projets[$cle]->getTitre()) ?>">
+                <?php endif; ?>
+            </div>
+            <span class="tag tag--<?= e($cle) ?> carte-spe__nom"><?= e($label) ?></span>
         </a>
     <?php endforeach; ?>
 </section>

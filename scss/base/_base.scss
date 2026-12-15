@@ -1,0 +1,42 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: $couleur-fond;
+    color: $couleur-texte;
+    font-family: $police;
+    font-size: $texte-normal;
+    line-height: $interligne;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1 {
+    @include titre;
+    margin: 0 0 $espace-l;
+}
+
+p {
+    margin: 0 0 $espace-s;
+}
+
+main {
+    @include conteneur;
+    padding-top: $marge-haut-page;
+    padding-bottom: $marge-bas-page;
+}

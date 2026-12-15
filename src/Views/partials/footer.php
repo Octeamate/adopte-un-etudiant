@@ -1,11 +1,13 @@
-<footer>
-    <a href="?url=accueil"><img src="img/logo.png" alt="Logo TAKEON"></a>
+<footer class="footer">
+    <div class="footer__contenu">
+        <a href="?url=accueil" class="footer__logo"><img src="img/logo-blanc.png" alt="TAKEON, accueil"></a>
 
-    <nav>
-        <a href="?url=decouvrir">Découvrir</a>
-        <a href="?url=galerie">Galerie</a>
-        <a href="?url=selection">Ma sélection</a>
-    </nav>
+        <nav class="footer__nav">
+            <a href="?url=decouvrir" class="footer__lien">Découvrir</a>
+            <a href="?url=galerie" class="footer__lien">Galerie</a>
+            <a href="?url=selection" class="footer__lien">Ma sélection</a>
+        </nav>
 
-    <p>Les talents Créa, Dev et Market de La Manu.</p>
+        <p class="footer__texte">Les talents Créa, Dev et Market de La Manu.</p>
+    </div>
 </footer>

@@ -1,0 +1,53 @@
+@use '../abstracts/abstracts' as *;
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: $hauteur-bouton;
+    padding: 0 30px;
+    border: 1px solid transparent;
+    border-radius: $arrondi;
+    font: inherit;
+    font-size: $texte-menu;
+    font-weight: $graisse-moyenne;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--noir {
+        background: $couleur-texte;
+        color: $couleur-blanc;
+
+        &:hover {
+            background: $couleur-crea;
+        }
+    }
+
+    &--contour {
+        background: transparent;
+        border-color: $couleur-texte;
+        color: $couleur-texte;
+
+        &:hover {
+            background: $couleur-texte;
+            color: $couleur-blanc;
+        }
+    }
+
+    &--rose {
+        background: $couleur-crea;
+        color: $couleur-blanc;
+
+        &:hover {
+            background: $couleur-prune;
+        }
+    }
+
+    &--petit {
+        height: $hauteur-bouton-petit;
+        padding: 0 20px;
+        font-size: 14px;
+    }
+}

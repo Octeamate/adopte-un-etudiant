@@ -1,0 +1,72 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.accueil {
+    display: grid;
+    gap: 28px;
+
+    @include desktop {
+        grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+        gap: clamp(32px, 6vw, 96px);
+        align-items: center;
+    }
+
+    &__titre {
+        @include titre($titre-accueil);
+        line-height: .98;
+        letter-spacing: -.03em;
+        margin-bottom: 28px;
+    }
+
+    &__intro {
+        font-size: $texte-intro;
+        color: $couleur-gris;
+        margin-bottom: $espace-l;
+    }
+
+    &__boutons {
+        display: grid;
+        gap: $espace-s;
+
+        @include desktop {
+            display: flex;
+            flex-wrap: wrap;
+        }
+    }
+
+    &__photo {
+        @include ratio(390, 420);
+        order: -1;
+        margin: calc(-1 * #{$marge-haut-page}) calc(-1 * #{$marge-page}) 0;
+
+        @include desktop {
+            order: 0;
+            margin: 0;
+            aspect-ratio: 4 / 5;
+            max-height: 720px;
+        }
+    }
+}
+
+.specialites {
+    display: grid;
+    gap: $espace-l;
+    margin-top: clamp(56px, 8vw, 110px);
+
+    @include desktop {
+        @include grille(3);
+    }
+}
+
+.carte-spe {
+    display: grid;
+    gap: 18px;
+
+    &__image {
+        @include ratio(4, 3);
+    }
+
+    &__nom {
+        font-size: 17px;
+    }
+}

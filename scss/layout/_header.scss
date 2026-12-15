@@ -1,0 +1,79 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.header {
+    background: $couleur-fond;
+    border-bottom: $bordure;
+
+    &::before {
+        @include bande-tri;
+    }
+
+    @include desktop {
+        position: sticky;
+        top: 0;
+        z-index: $z-header;
+    }
+
+    &__contenu {
+        @include conteneur;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $espace-xs $espace-m;
+        padding-top: $espace-s;
+        padding-bottom: $espace-xs;
+
+        @include desktop {
+            flex-wrap: nowrap;
+            height: $hauteur-header-desktop - $hauteur-bande;
+            padding-top: 0;
+            padding-bottom: 0;
+            gap: $espace-xl;
+        }
+    }
+
+    &__logo img {
+        height: 24px;
+        width: auto;
+
+        @include desktop {
+            height: 28px;
+        }
+    }
+
+    &__nav {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: $espace-m;
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+
+        @include desktop {
+            width: auto;
+            margin-left: auto;
+            gap: 40px;
+            overflow: visible;
+        }
+    }
+
+    &__lien {
+        padding: 6px 0;
+        border: 0;
+        background: none;
+        font: inherit;
+        font-size: $texte-menu;
+        color: $couleur-gris;
+        cursor: pointer;
+
+        &:hover {
+            color: $couleur-texte;
+        }
+    }
+
+    &__form {
+        margin: 0;
+    }
+}

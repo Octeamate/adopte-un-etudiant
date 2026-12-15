@@ -1,0 +1,64 @@
+// ---------- Couleurs ----------
+$couleur-fond:       #F7F5F1;
+$couleur-fond-clair: #ECE8E1;
+$couleur-texte:      #111111;
+$couleur-gris:       #8A8780;
+$couleur-trait:      #DEDAD3;
+$couleur-blanc:      #FFFFFF;
+
+$couleur-crea:   #E02A88;   // rose
+$couleur-dev:    #1C4E6D;   // bleu
+$couleur-market: #50B9A8;   // turquoise
+$couleur-prune:  #71365E;   // survol du bouton rose
+
+$couleurs-specialites: (
+    'creation':  $couleur-crea,
+    'dev':       $couleur-dev,
+    'marketing': $couleur-market,
+);
+
+// ---------- Typographie ----------
+$police: 'Jost', 'Futura PT', Futura, system-ui, sans-serif;
+
+$graisse-normale: 400;
+$graisse-moyenne: 500;
+$graisse-grasse:  600;
+
+$interligne: 1.55;
+
+$texte-normal: 16px;
+$texte-petit:  13px;
+$texte-menu:   15px;
+$texte-intro:  clamp(16px, 1.4vw, 19px);
+
+$titre:         clamp(36px, 4.6vw, 56px);
+$titre-accueil: clamp(40px, 6.6vw, 88px);
+
+// ---------- Espacements ----------
+$espace-xs: 8px;
+$espace-s:  16px;
+$espace-m:  24px;
+$espace-l:  32px;
+$espace-xl: 56px;
+
+$marge-page:      clamp(20px, 6.6vw, 96px);
+$marge-haut-page: clamp(32px, 5vw, 64px);
+$marge-bas-page:  clamp(64px, 8vw, 120px);
+
+// ---------- Mise en page ----------
+$largeur-max:            1440px;
+$hauteur-header-desktop: 88px;
+$hauteur-bande:          3px;
+
+// ---------- Boutons ----------
+$hauteur-bouton:       56px;
+$hauteur-bouton-petit: 44px;
+$arrondi:              2px;
+$bordure:              1px solid $couleur-trait;
+
+// ---------- Écrans ----------
+$ecran-tablette: 768px;
+$ecran-desktop:  901px;
+
+// ---------- Superposition ----------
+$z-header: 50;
