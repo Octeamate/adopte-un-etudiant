@@ -1,5 +1,5 @@
 <footer>
-    <a href="?url=accueil"><img src="uploads/Logo-takeon.png" alt="Logo TAKEON"></a>
+    <a href="?url=accueil"><img src="img/logo.png" alt="Logo TAKEON"></a>
 
     <nav>
         <a href="?url=decouvrir">Découvrir</a>
