@@ -18,7 +18,8 @@
             "src/Helpers/security.php",
             "src/Helpers/auth.php",
             "src/Helpers/upload.php",
-            "src/Helpers/adoptes.php"
+            "src/Helpers/adoptes.php",
+            "src/Helpers/filters.php"
         ]
-}
+    }
 }

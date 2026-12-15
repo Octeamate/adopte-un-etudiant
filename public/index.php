@@ -6,6 +6,7 @@ use App\Controllers\AccountController;
 use App\Controllers\AuthController;
 use App\Controllers\DecouvrirController;
 use App\Controllers\FicheController;
+use App\Controllers\ProjetController;
 use App\Controllers\RegisterController;
 use function App\Helpers\render;
 
@@ -20,9 +21,11 @@ $RegisterController  = new RegisterController();
 $AccountController   = new AccountController();
 $FicheController     = new FicheController();
 $DecouvrirController = new DecouvrirController();
+$ProjetController    = new ProjetController();
 
 match ($url) {
     'GET accueil'   => render('home/accueil', ['titre' => 'Accueil']),
+    'GET galerie'   => $ProjetController->galerie(),
     'GET login'     => $AuthController->showLogin(),
     'POST login'    => $AuthController->login(),
     'POST logout'   => $AuthController->logout(),

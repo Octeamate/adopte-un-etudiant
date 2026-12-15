@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use PDO;
-
 use function App\Helpers\hydrate;
 
 class ProjetModel
@@ -53,5 +52,42 @@ class ProjetModel
     {
         $stmt = $this->db->prepare('DELETE FROM projets WHERE id = ?');
         $stmt->execute([$projet->getId()]);
+    }
+
+    public function getProjetsFiltres(?string $specialite = null, ?string $contrat = null, ?string $niveau = null): array
+    {
+        $sql = "SELECT projets.*, students.prenom, students.nom, students.specialite
+                FROM projets
+                INNER JOIN students ON projets.student_id = students.id";
+
+        $conditions = ['students.visible = 1'];
+        $parametres = [];
+
+        if ($specialite !== null) {
+            $conditions[] = 'students.specialite = :specialite';
+            $parametres['specialite'] = $specialite;
+        }
+
+        if ($contrat !== null) {
+            $conditions[] = 'students.contrat = :contrat';
+            $parametres['contrat'] = $contrat;
+        }
+
+        if ($niveau !== null) {
+            $conditions[] = 'students.niveau = :niveau';
+            $parametres['niveau'] = $niveau;
+        }
+
+        $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY RAND()';
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($parametres);
+
+        $projets = [];
+        foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $ligne) {
+            $projets[] = hydrate(Projet::class, $ligne);
+        }
+
+        return $projets;
     }
 }

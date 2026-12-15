@@ -10,6 +10,9 @@ class Projet
     public int $studentId = 0;
     public string $titre = '';
     public string $image = '';
+    public string $prenom = '';
+    public string $nom = '';
+    public string $specialite = '';
 
 
     /**
@@ -27,7 +30,7 @@ class Projet
      */ 
     public function setId($id)
     {
-        $this->id = (int) $id;
+        $this->id = $id;
 
         return $this;
     }
@@ -47,7 +50,7 @@ class Projet
      */ 
     public function setStudentId($studentId)
     {
-        $this->studentId = (int) $studentId;
+        $this->studentId = $studentId;
 
         return $this;
     }
@@ -67,7 +70,7 @@ class Projet
      */ 
     public function setTitre($titre)
     {
-        $this->titre = (string) $titre;
+        $this->titre = $titre;
 
         return $this;
     }
@@ -87,7 +90,67 @@ class Projet
      */ 
     public function setImage($image)
     {
-        $this->image = (string) $image;
+        $this->image = $image;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of prenom
+     */ 
+    public function getPrenom()
+    {
+        return $this->prenom;
+    }
+
+    /**
+     * Set the value of prenom
+     *
+     * @return  self
+     */ 
+    public function setPrenom($prenom)
+    {
+        $this->prenom = $prenom;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of nom
+     */ 
+    public function getNom()
+    {
+        return $this->nom;
+    }
+
+    /**
+     * Set the value of nom
+     *
+     * @return  self
+     */ 
+    public function setNom($nom)
+    {
+        $this->nom = $nom;
+
+        return $this;
+    }
+
+    /**
+     * Get the value of specialite
+     */ 
+    public function getSpecialite()
+    {
+        return $this->specialite;
+    }
+
+    /**
+     * Set the value of specialite
+     *
+     * @return  self
+     */ 
+    public function setSpecialite($specialite)
+    {
+        $this->specialite = $specialite;
 
         return $this;
     }
