@@ -8,6 +8,7 @@ use App\Controllers\DecouvrirController;
 use App\Controllers\FicheController;
 use App\Controllers\ProjetController;
 use App\Controllers\RegisterController;
+use App\Controllers\HomeController;
 use function App\Helpers\render;
 
 require __DIR__ . '/../vendor/autoload.php';
@@ -22,9 +23,10 @@ $AccountController   = new AccountController();
 $FicheController     = new FicheController();
 $DecouvrirController = new DecouvrirController();
 $ProjetController    = new ProjetController();
+$HomeController      = new HomeController();
 
 match ($url) {
-    'GET accueil'   => render('home/accueil', ['titre' => 'Accueil']),
+    'GET accueil'   => $HomeController->accueil(),
     'GET galerie'   => $ProjetController->galerie(),
     'GET login'     => $AuthController->showLogin(),
     'POST login'    => $AuthController->login(),

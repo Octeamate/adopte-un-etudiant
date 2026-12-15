@@ -115,6 +115,14 @@ class StudentModel
         return $ligne ? hydrate(Student::class, $ligne) : null;
     }
 
+    public function findRandomWithPhoto(): ?Student
+    {
+        $stmt  = $this->db->query('SELECT * FROM students WHERE visible = 1 AND photo IS NOT NULL ORDER BY RAND() LIMIT 1');
+        $ligne = $stmt->fetch();
+
+        return $ligne ? hydrate(Student::class, $ligne) : null;
+    }
+
     public function findVisibleByIds(array $ids): array
     {
         if ($ids === []) {
