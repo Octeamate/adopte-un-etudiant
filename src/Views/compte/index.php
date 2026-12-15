@@ -19,10 +19,9 @@
     </form>
 
     <ul>
-        <li><a href="?url=fiche">Ma fiche ›</a></li>
         <li><a href="?url=etudiant&id=<?= $student->getId() ?>">Voir mon profil public ›</a></li>
-        <li><a href="?url=fiche">Ma fiche ›</a></li>
-        <li><a href="?url=projets">Mes projets ›</a></li>
+        <li><a href="?url=fiche">Ma fiche</a></li>
+        <li><a href="?url=projets">Mes projets</a></li>
     </ul>
 
     <form method="post" action="?url=logout">

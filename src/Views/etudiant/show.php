@@ -25,7 +25,16 @@
     <p><?= e($student->getDescription()) ?></p>
 <?php endif; ?>
 
-<a href="mailto:<?= e($student->getEmail()) ?>">Contacter</a>
+<?php if ($adopte): ?>
+    <p><strong>Adopté ✓</strong> <a href="?url=selection">Voir ma sélection</a></p>
+<?php else: ?>
+    <form method="post" action="?url=adopter" style="display:inline">
+        <input type="hidden" name="student_id" value="<?= $student->getId() ?>">
+        <button type="submit">Adopter</button>
+    </form>
+<?php endif; ?>
+
+<a href="mailto:<?= e($student->getEmail()) ?>">Contacter</a>   
 
 <dl>
     <?php if ($student->getOutils()): ?>

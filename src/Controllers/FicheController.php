@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Models\StudentModel;
 use App\Models\ProjetModel;
+use App\Models\StudentModel;
+use function App\Helpers\est_adopte;
 use function App\Helpers\render;
 
 class FicheController
@@ -27,6 +28,7 @@ class FicheController
             'student'      => $student,
             'proprietaire' => $proprietaire,
             'projets'      => (new ProjetModel())->findByStudent($student->getId()),
+            'adopte'       => est_adopte($student->getId()),
         ]);
     }
 }

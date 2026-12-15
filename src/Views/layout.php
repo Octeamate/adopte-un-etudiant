@@ -10,6 +10,9 @@
         <a href="?url=accueil"><strong>TAKEON</strong></a>
 
         <nav>
+            <a href="?url=decouvrir">Découvrir</a>
+            <a href="?url=selection">Ma sélection</a>
+
             <?php if (student_id()): ?>
                 <a href="?url=compte">Mon compte</a>
                 <form method="post" action="?url=logout" style="display:inline">

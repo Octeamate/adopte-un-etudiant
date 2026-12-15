@@ -88,4 +88,49 @@ class StudentModel
         $stmt = $this->db->prepare('UPDATE students SET visible = ? WHERE id = ?');
         $stmt->execute([(int) $visible, $id]);
     }
+
+        // ---------- Découvrir ----------
+
+    // Un profil visible au hasard, en excluant ceux déjà vus (et éventuellement filtré par spécialité)
+    public function findNextVisible(array $exclus, ?string $specialite): ?Student
+    {
+        $sql    = 'SELECT * FROM students WHERE visible = 1';
+        $params = [];
+
+        if ($specialite !== null) {
+            $sql     .= ' AND specialite = ?';
+            $params[] = $specialite;
+        }
+
+        if ($exclus !== []) {
+            // autant de ? que d'id exclus : NOT IN (?, ?, ?)
+            $sql   .= ' AND id NOT IN (' . implode(',', array_fill(0, count($exclus), '?')) . ')';
+            $params = array_merge($params, array_values($exclus));
+        }
+
+        $stmt = $this->db->prepare($sql . ' ORDER BY RAND() LIMIT 1');
+        $stmt->execute($params);
+        $ligne = $stmt->fetch();
+
+        return $ligne ? hydrate(Student::class, $ligne) : null;
+    }
+
+    public function findVisibleByIds(array $ids): array
+    {
+        if ($ids === []) {
+            return [];
+        }
+
+        $stmt = $this->db->prepare(
+            'SELECT * FROM students WHERE visible = 1 AND id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')'
+        );
+        $stmt->execute(array_values($ids));
+
+        $students = [];
+        foreach ($stmt->fetchAll() as $ligne) {
+            $students[] = hydrate(Student::class, $ligne);
+        }
+
+        return $students;
+    }
 }
