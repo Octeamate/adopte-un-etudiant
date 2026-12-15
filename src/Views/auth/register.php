@@ -1,12 +1,10 @@
-<?php use App\Models\Student; ?>
-
 <h1>Crée ton profil</h1>
 
 <?php foreach ($erreurs as $erreur): ?>
     <p role="alert"><strong><?= e($erreur) ?></strong></p>
 <?php endforeach; ?>
 
-<form method="post" action="?page=register" enctype="multipart/form-data">
+<form method="post" action="?url=register" enctype="multipart/form-data">
 
     <p>
         <label for="photo">Photo (JPG, PNG ou WebP, 2 Mo max)</label><br>
@@ -33,10 +31,14 @@
         <label for="portfolio">Portfolio (facultatif)</label><br>
         <input type="url" id="portfolio" name="portfolio" value="<?= e($student->getPortfolio()) ?>" placeholder="https://behance.net/...">
     </p>
+    <p>
+        <label for="cv">CV (facultatif, PDF, 5 Mo max)</label><br>
+        <input type="file" id="cv" name="cv" accept="application/pdf">
+    </p>
 
     <fieldset>
         <legend>Spécialité</legend>
-        <?php foreach (Student::SPECIALITES as $val => $texte): ?>
+        <?php foreach ($student->getSpecialites() as $val => $texte): ?>
             <label>
                 <input type="radio" name="specialite" value="<?= $val ?>"
                     <?= $student->getSpecialite() === $val ? 'checked' : '' ?> required>
@@ -47,7 +49,7 @@
 
     <fieldset>
         <legend>Je cherche</legend>
-        <?php foreach (Student::CONTRATS as $val => $texte): ?>
+        <?php foreach ($student->getContrats() as $val => $texte): ?>
             <label>
                 <input type="radio" name="contrat" value="<?= $val ?>"
                     <?= $student->getContrat() === $val ? 'checked' : '' ?> required>
@@ -59,4 +61,4 @@
     <button type="submit">Créer mon profil →</button>
 </form>
 
-<p>Déjà un compte ? <a href="?page=login">Se connecter</a></p>
+<p>Déjà un compte ? <a href="?url=login">Se connecter</a></p>

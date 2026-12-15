@@ -1,4 +1,4 @@
--- Active: 1776758235529@@127.0.0.1@3306@boutique
+-- Active: 1776758235529@@127.0.0.1@3306@ficheetudiant
 DROP DATABASE IF EXISTS ficheetudiant;
 CREATE DATABASE ficheetudiant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE ficheetudiant;
@@ -13,6 +13,7 @@ CREATE TABLE students (
     specialite ENUM('creation','dev','marketing') NOT NULL,
     contrat ENUM('stage','alternance') NOT NULL,
     portfolio VARCHAR(255),
+    cv VARCHAR(255),
     niveau ENUM('B1','B2'),
     ville VARCHAR(100),
     description VARCHAR(255),

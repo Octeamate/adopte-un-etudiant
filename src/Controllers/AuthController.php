@@ -13,7 +13,7 @@ class AuthController
     public function showLogin(): void
     {
         if (student_id()) {
-            redirect('?page=accueil');
+            redirect('?url=accueil');
         }
 
         render('auth/login', ['titre' => 'Connexion', 'erreur' => null, 'email' => '']);
@@ -36,12 +36,12 @@ class AuthController
         }
 
         login_student((int) $student->getId());
-        redirect('?page=accueil');
+        redirect('?url=accueil');
     }
 
     public function logout(): void
     {
         logout_student();
-        redirect('?page=login');
+        redirect('?url=login');
     }
 }

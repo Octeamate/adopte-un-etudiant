@@ -16,6 +16,10 @@ class Student
         'stage'      => 'Stage',
         'alternance' => 'Alternance',
     ];
+    public const NIVEAUX = [
+        'B1' => 'B1',
+        'B2' => 'B2',
+    ];
 
     public int $id = 0;
     public string $email = '';
@@ -26,6 +30,7 @@ class Student
     public ?string $specialite = null;
     public ?string $contrat = null;
     public ?string $portfolio = null;
+    public ?string $cv = null;
     public ?string $niveau = null;
     public ?string $ville = null;
     public ?string $description = null;
@@ -331,5 +336,55 @@ class Student
         $this->visible = (bool) $visible;
 
         return $this;
+    }
+
+    /**
+     * Get the value of cv
+     */ 
+    public function getCv()
+    {
+        return $this->cv;
+    }
+
+    /**
+     * Set the value of cv
+     *
+     * @return  self
+     */ 
+    public function setCv($cv)
+    {
+        $this->cv = $cv;
+
+        return $this;
+    }
+
+    public function getNomComplet(): string
+    {
+        return $this->prenom . ' ' . $this->nom;
+    }
+
+    public function getSpecialiteLabel(): string
+    {
+        return self::SPECIALITES[$this->specialite] ?? '';
+    }
+
+    public function getContratLabel(): string
+    {
+        return self::CONTRATS[$this->contrat] ?? '';
+    }
+
+    public function getSpecialites(): array
+    {
+        return self::SPECIALITES;
+    }
+
+    public function getContrats(): array
+    {
+        return self::CONTRATS;
+    }
+
+    public function getNiveaux(): array
+    {
+        return self::NIVEAUX;
     }
 }

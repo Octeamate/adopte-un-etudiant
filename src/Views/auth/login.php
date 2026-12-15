@@ -4,7 +4,7 @@
     <p role="alert"><strong><?= e($erreur) ?></strong></p>
 <?php endif; ?>
 
-<form method="post" action="?page=login">
+<form method="post" action="?url=login">
     <p>
         <label for="email">Adresse mail</label><br>
         <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
@@ -16,4 +16,4 @@
     <button type="submit">Se connecter</button>
 </form>
 
-<p>Pas encore de compte ? <a href="?page=register">Créer mon profil</a></p>
+<p>Pas encore de compte ? <a href="?url=register">Créer mon profil</a></p>

@@ -7,16 +7,16 @@
 </head>
 <body>
     <header>
-        <a href="?page=accueil"><strong>TAKEON</strong></a>
+        <a href="?url=accueil"><strong>TAKEON</strong></a>
 
         <nav>
             <?php if (student_id()): ?>
-                <a href="?page=compte">Mon compte</a>
-                <form method="post" action="?page=logout" style="display:inline">
+                <a href="?url=compte">Mon compte</a>
+                <form method="post" action="?url=logout" style="display:inline">
                     <button type="submit">Se déconnecter</button>
                 </form>
             <?php else: ?>
-                <a href="?page=login">Se connecter</a>
+                <a href="?url=login">Se connecter</a>
             <?php endif; ?>
         </nav>
     </header>

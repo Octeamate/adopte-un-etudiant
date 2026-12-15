@@ -10,13 +10,15 @@ use App\Models\StudentModel;
 use function App\Helpers\redirect;
 use function App\Helpers\render;
 use function App\Helpers\upload_image;
+use function App\Helpers\delete_upload;
+use function App\Helpers\upload_pdf;
 
 class RegisterController
 {
     public function show(): void
     {
         if (student_id()) {
-            redirect('?page=accueil');
+            redirect('?url=accueil');
         }
 
         render('auth/register', [
@@ -65,10 +67,21 @@ class RegisterController
 
         if ($erreurs === []) {
             $photo = upload_image('photo');
+            $cv    = upload_pdf('cv');
+
             if ($photo === false) {
                 $erreurs[] = 'Photo : JPG, PNG ou WebP, 2 Mo maximum.';
-            } else {
+            }
+            if ($cv === false) {
+                $erreurs[] = 'CV : fichier PDF, 5 Mo maximum.';
+            }
+
+            if ($erreurs === []) {
                 $student->setPhoto($photo);
+                $student->setCv($cv);
+            } else {
+                delete_upload(is_string($photo) ? $photo : null);
+                delete_upload(is_string($cv) ? $cv : null);
             }
         }
 
@@ -85,6 +98,6 @@ class RegisterController
 
         $id = $model->create($student);
         login_student($id);
-        redirect('?page=accueil');
+        redirect('?url=accueil');
 }
 }

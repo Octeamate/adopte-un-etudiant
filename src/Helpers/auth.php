@@ -22,5 +22,5 @@ function logout_student(): void
 
 function require_login(): int
 {
-    return student_id() ?? redirect('?page=login');
+    return student_id() ?? redirect('?url=login');
 }
