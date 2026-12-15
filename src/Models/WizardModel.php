@@ -19,7 +19,7 @@ class WizardModel
 
         $sql = "SELECT COUNT(*)
                 FROM students
-                WHERE 1 = 1";
+                WHERE visible = 1";
 
         $parametres = [];
 

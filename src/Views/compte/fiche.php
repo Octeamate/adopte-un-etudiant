@@ -1,94 +1,107 @@
-<p><a href="?url=compte">← Mon compte</a></p>
+<a href="?url=compte" class="lien-retour">← Mon compte</a>
 
-<h1>Ma fiche</h1>
+<h1 class="apparition">Ma fiche</h1>
 
 <?php if ($ok): ?>
-    <p role="status"><strong>Fiche enregistrée.</strong></p>
+    <p class="alerte alerte--succes erreurs" role="status">Fiche enregistrée.</p>
 <?php endif; ?>
 
-<?php foreach ($erreurs as $erreur): ?>
-    <p role="alert"><strong><?= e($erreur) ?></strong></p>
-<?php endforeach; ?>
+<?php if ($erreurs !== []): ?>
+    <div class="erreurs">
+        <?php foreach ($erreurs as $erreur): ?>
+            <p class="alerte alerte--erreur" role="alert"><?= e($erreur) ?></p>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
 
-<form method="post" action="?url=fiche" enctype="multipart/form-data">
+<form method="post" action="?url=fiche" enctype="multipart/form-data" class="formulaire formulaire--fiche apparition">
 
-    <p>
-        <?php if ($student->getPhoto()): ?>
-            <img src="<?= e($student->getPhoto()) ?>" alt="Photo actuelle" width="100"><br>
-        <?php endif; ?>
-        <label for="photo">Changer la photo (JPG, PNG ou WebP, 2 Mo max)</label><br>
-        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
-    </p>
+    <div class="champ champ--fichier champ--large">
+        <span class="champ__label">Photo</span>
+        <div class="fiche-photo">
+            <span class="fiche-photo__image cadre-photo cadre-photo--<?= e($student->getSpecialite()) ?> est-visible">
+                <?php if ($student->getPhoto()): ?>
+                    <img id="apercu-photo" src="<?= e($student->getPhoto()) ?>" alt="Photo actuelle">
+                <?php else: ?>
+                    <img id="apercu-photo" alt="" hidden>
+                <?php endif; ?>
+            </span>
+            <div>
+                <label for="photo" class="texte-gris">Changer la photo (JPG, PNG ou WebP, 2 Mo max)</label>
+                <input class="champ__saisie" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" data-apercu="#apercu-photo">
+            </div>
+        </div>
+    </div>
 
-    <p>
-        <label for="prenom">Prénom</label><br>
-        <input type="text" id="prenom" name="prenom" value="<?= e($student->getPrenom()) ?>" required>
-    </p>
-    <p>
-        <label for="nom">Nom</label><br>
-        <input type="text" id="nom" name="nom" value="<?= e($student->getNom()) ?>" required>
-    </p>
+    <div class="champ">
+        <label class="champ__label" for="prenom">Prénom</label>
+        <input class="champ__saisie" type="text" id="prenom" name="prenom" value="<?= e($student->getPrenom()) ?>" required>
+    </div>
+    <div class="champ">
+        <label class="champ__label" for="nom">Nom</label>
+        <input class="champ__saisie" type="text" id="nom" name="nom" value="<?= e($student->getNom()) ?>" required>
+    </div>
 
-    <p>
-        <label for="specialite">Spécialité</label><br>
-        <select id="specialite" name="specialite">
+    <div class="champ">
+        <label class="champ__label" for="specialite">Spécialité</label>
+        <select class="champ__saisie" id="specialite" name="specialite">
             <?php foreach ($student->getSpecialites() as $val => $texte): ?>
                 <option value="<?= $val ?>" <?= $student->getSpecialite() === $val ? 'selected' : '' ?>><?= $texte ?></option>
             <?php endforeach; ?>
         </select>
-    </p>
+    </div>
 
-    <p>
-        <label for="niveau">Niveau</label><br>
-        <select id="niveau" name="niveau">
+    <div class="champ">
+        <label class="champ__label" for="niveau">Niveau</label>
+        <select class="champ__saisie" id="niveau" name="niveau">
             <option value="">—</option>
             <?php foreach ($student->getNiveaux() as $val => $texte): ?>
                 <option value="<?= $val ?>" <?= $student->getNiveau() === $val ? 'selected' : '' ?>><?= $texte ?></option>
             <?php endforeach; ?>
         </select>
-    </p>
+    </div>
 
-    <p>
-        <label for="contrat">Je cherche</label><br>
-        <select id="contrat" name="contrat">
+    <div class="champ">
+        <label class="champ__label" for="contrat">Je cherche</label>
+        <select class="champ__saisie" id="contrat" name="contrat">
             <?php foreach ($student->getContrats() as $val => $texte): ?>
                 <option value="<?= $val ?>" <?= $student->getContrat() === $val ? 'selected' : '' ?>><?= $texte ?></option>
             <?php endforeach; ?>
         </select>
-    </p>
+    </div>
 
-    <p>
-        <label for="ville">Ville</label><br>
-        <input type="text" id="ville" name="ville" value="<?= e($student->getVille()) ?>">
-    </p>
+    <div class="champ">
+        <label class="champ__label" for="ville">Ville</label>
+        <input class="champ__saisie" type="text" id="ville" name="ville" value="<?= e($student->getVille()) ?>">
+    </div>
 
-    <p>
-        <label for="description">Description (255 caractères max)</label><br>
-        <textarea id="description" name="description" maxlength="255" rows="3"><?= e($student->getDescription()) ?></textarea>
-    </p>
+    <div class="champ champ--large">
+        <label class="champ__label" for="description">Description (255 caractères max)</label>
+        <textarea class="champ__saisie" id="description" name="description" maxlength="255" rows="3"><?= e($student->getDescription()) ?></textarea>
+    </div>
 
-    <p>
-        <label for="competences">Compétences (séparées par des virgules)</label><br>
-        <input type="text" id="competences" name="competences" value="<?= e($student->getCompetences()) ?>">
-    </p>
+    <div class="champ">
+        <label class="champ__label" for="competences">Compétences (séparées par des virgules)</label>
+        <input class="champ__saisie" type="text" id="competences" name="competences" value="<?= e($student->getCompetences()) ?>">
+    </div>
 
-    <p>
-        <label for="outils">Outils (séparés par des virgules)</label><br>
-        <input type="text" id="outils" name="outils" value="<?= e($student->getOutils()) ?>">
-    </p>
+    <div class="champ">
+        <label class="champ__label" for="outils">Outils (séparés par des virgules)</label>
+        <input class="champ__saisie" type="text" id="outils" name="outils" value="<?= e($student->getOutils()) ?>">
+    </div>
 
-    <p>
-        <label for="portfolio">Portfolio</label><br>
-        <input type="url" id="portfolio" name="portfolio" value="<?= e($student->getPortfolio()) ?>" placeholder="https://behance.net/...">
-    </p>
+    <div class="champ">
+        <label class="champ__label" for="portfolio">Portfolio</label>
+        <input class="champ__saisie" type="url" id="portfolio" name="portfolio" value="<?= e($student->getPortfolio()) ?>" placeholder="https://behance.net/...">
+    </div>
 
-    <p>
+    <div class="champ champ--fichier">
+        <label class="champ__label" for="cv">Changer le CV (PDF, 5 Mo max)</label>
         <?php if ($student->getCv()): ?>
-            <a href="<?= e($student->getCv()) ?>" target="_blank">Voir mon CV actuel</a><br>
+            <a href="<?= e($student->getCv()) ?>" target="_blank" class="texte-gris">Voir mon CV actuel ↗</a>
         <?php endif; ?>
-        <label for="cv">Changer le CV (PDF, 5 Mo max)</label><br>
-        <input type="file" id="cv" name="cv" accept="application/pdf">
-    </p>
+        <input class="champ__saisie" type="file" id="cv" name="cv" accept="application/pdf">
+    </div>
 
-    <button type="submit">Enregistrer</button>
+    <button type="submit" class="btn btn--noir">Enregistrer</button>
 </form>

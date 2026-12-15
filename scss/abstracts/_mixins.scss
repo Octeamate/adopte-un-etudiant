@@ -1,5 +1,6 @@
 @use 'abstracts' as *;
 
+// ---------- Responsive ----------
 @mixin tablette {
     @media (min-width: $ecran-tablette) {
         @content;
@@ -12,6 +13,7 @@
     }
 }
 
+// ---------- Mise en page ----------
 @mixin conteneur {
     max-width: $largeur-max;
     margin-left: auto;
@@ -39,6 +41,15 @@
     }
 }
 
+@mixin pleine-largeur-mobile {
+    margin: calc(-1 * #{$marge-haut-page}) calc(-1 * #{$marge-page}) 0;
+
+    @include desktop {
+        margin: 0;
+    }
+}
+
+// ---------- Texte ----------
 @mixin titre($taille: $titre) {
     font-size: $taille;
     font-weight: $graisse-grasse;
@@ -46,10 +57,50 @@
     letter-spacing: -.02em;
 }
 
-@mixin bande-tri {
+@mixin label {
+    font-size: $texte-label;
+    font-weight: $graisse-moyenne;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: $couleur-gris;
+}
+
+@mixin cache-visuellement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@mixin soulignement($couleur: currentColor) {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -3px;
+        height: 1px;
+        background: $couleur;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform $duree $courbe-sortie;
+    }
+
+    &:hover::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+}
+
+// ---------- Décor ----------
+@mixin bande-tri($hauteur: $hauteur-bande) {
     content: '';
     display: block;
-    height: $hauteur-bande;
+    height: $hauteur;
     background: linear-gradient(
         to right,
         $couleur-crea 0 33.33%,

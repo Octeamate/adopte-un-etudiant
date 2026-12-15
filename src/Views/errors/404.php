@@ -1,2 +1,4 @@
-<h1>Page introuvable</h1>
-<p><a href="?url=accueil">Retour à l'accueil</a></p>
+<section class="page-erreur">
+    <h1 class="apparition">Page introuvable</h1>
+    <a href="?url=accueil" class="btn btn--noir apparition">Retour à l'accueil <span class="fleche">→</span></a>
+</section>

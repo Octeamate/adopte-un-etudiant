@@ -1,0 +1,56 @@
+@use 'sass:map';
+@use '../abstracts/abstracts' as *;
+
+.cadre-photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: $couleur-fond-clair;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 1.4s $courbe-sortie;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: var(--rideau, #{$couleur-texte});
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 1s $courbe;
+        pointer-events: none;
+    }
+
+    .js &::after {
+        transform: scaleX(1);
+    }
+
+    .js & img {
+        transform: scale(1.12);
+    }
+
+    .js &.est-visible::after {
+        transform: scaleX(0);
+    }
+
+    .js &.est-visible img {
+        transform: scale(1.001);
+    }
+
+    @each $nom, $couleur in $couleurs-specialites {
+        &--#{$nom} {
+            --rideau: #{$couleur};
+            background: map.get($teintes-specialites, $nom);
+        }
+    }
+}
+
+a.cadre-photo:hover img,
+.js a.cadre-photo.est-visible:hover img {
+    transform: scale(1.06);
+}

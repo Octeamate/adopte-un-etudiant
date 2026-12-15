@@ -60,7 +60,7 @@ class ProjetModel
                 FROM projets
                 INNER JOIN students ON projets.student_id = students.id";
 
-        $conditions = [];
+        $conditions = ['students.visible = 1'];
         $parametres = [];
 
         if ($specialite !== null) {

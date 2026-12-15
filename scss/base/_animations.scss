@@ -1,0 +1,56 @@
+@use '../abstracts/abstracts' as *;
+
+@keyframes entree-page {
+    from { opacity: 0; }
+}
+
+@keyframes entree-droite {
+    from { opacity: 0; transform: translateX(40px); }
+}
+
+@keyframes secousse {
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
+@keyframes rotation {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes onde {
+    to { transform: scale(3); opacity: 0; }
+}
+
+@keyframes bande {
+    from { transform: scaleX(0); }
+}
+
+main {
+    animation: entree-page .7s $courbe-sortie;
+}
+
+.js .apparition {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity $duree-lente $courbe-sortie, transform $duree-lente $courbe-sortie;
+    transition-delay: calc(var(--rang, 0) * 70ms);
+
+    &.est-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .apparition {
+        opacity: 1;
+        transform: none;
+    }
+}

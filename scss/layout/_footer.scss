@@ -19,8 +19,9 @@
 
         @include desktop {
             flex-direction: row;
+            flex-wrap: wrap;
             align-items: center;
-            gap: $espace-xl;
+            gap: $espace-m $espace-xl;
         }
     }
 
@@ -37,6 +38,7 @@
 
     &__lien {
         color: rgba($couleur-blanc, .7);
+        transition: color $duree-rapide;
 
         &:hover {
             color: $couleur-blanc;

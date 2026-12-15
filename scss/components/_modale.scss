@@ -1,0 +1,88 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.modale {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modale;
+    display: grid;
+    place-items: center;
+    padding: $espace-m;
+    background: rgba($couleur-texte, .55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s, visibility .4s;
+
+    &--ouverte {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    &__boite {
+        position: relative;
+        display: grid;
+        width: min(100%, 980px);
+        max-height: 90vh;
+        overflow: auto;
+        background: $couleur-fond;
+        transform: translateY(30px) scale(.96);
+        transition: transform .6s $courbe-sortie;
+
+        @include desktop {
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        }
+    }
+
+    &--ouverte &__boite {
+        transform: none;
+    }
+
+    &__image {
+        min-height: 52vh;
+
+        @include desktop {
+            min-height: 420px;
+        }
+
+        img {
+            position: absolute;
+            inset: 0;
+        }
+    }
+
+    &__texte {
+        display: grid;
+        align-content: end;
+        justify-items: start;
+        gap: 14px;
+        padding: $espace-m;
+
+        @include desktop {
+            padding: 40px;
+        }
+    }
+
+    &__titre {
+        @include titre($titre-moyen);
+        margin: 0;
+    }
+
+    &__fermer {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 5;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: $couleur-fond;
+        font-size: 28px;
+        line-height: 1;
+        cursor: pointer;
+        transition: transform .4s $courbe-sortie;
+
+        &:hover {
+            transform: rotate(90deg);
+        }
+    }
+}

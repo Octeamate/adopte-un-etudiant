@@ -1,6 +1,9 @@
 @use '../abstracts/abstracts' as *;
 
 .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -9,29 +12,61 @@
     padding: 0 30px;
     border: 1px solid transparent;
     border-radius: $arrondi;
+    background: none;
     font: inherit;
     font-size: $texte-menu;
     font-weight: $graisse-moyenne;
     letter-spacing: .02em;
     white-space: nowrap;
     cursor: pointer;
+    transition: color .4s $courbe-sortie, transform .2s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform .55s $courbe-sortie;
+    }
+
+    &:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    &:active {
+        transform: scale(.97);
+    }
+
+    .fleche {
+        display: inline-block;
+        transition: transform .4s $courbe-sortie;
+    }
+
+    &:hover .fleche {
+        transform: translateX(5px);
+    }
 
     &--noir {
         background: $couleur-texte;
         color: $couleur-blanc;
 
-        &:hover {
+        &::before {
             background: $couleur-crea;
         }
     }
 
     &--contour {
-        background: transparent;
         border-color: $couleur-texte;
         color: $couleur-texte;
 
-        &:hover {
+        &::before {
             background: $couleur-texte;
+        }
+
+        &:hover {
             color: $couleur-blanc;
         }
     }
@@ -40,7 +75,7 @@
         background: $couleur-crea;
         color: $couleur-blanc;
 
-        &:hover {
+        &::before {
             background: $couleur-prune;
         }
     }
@@ -49,5 +84,55 @@
         height: $hauteur-bouton-petit;
         padding: 0 20px;
         font-size: 14px;
+    }
+
+    &--plein {
+        width: 100%;
+    }
+
+    &--chargement {
+        pointer-events: none;
+        color: transparent !important;
+
+        &::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border: 2px solid currentColor;
+            border-color: $couleur-blanc;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: rotation .7s linear infinite;
+        }
+    }
+
+    &--contour.btn--chargement::after {
+        border-color: $couleur-texte;
+        border-right-color: transparent;
+    }
+}
+
+.onde {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    background: rgba($couleur-blanc, .45);
+    transform: scale(0);
+    animation: onde .6s ease-out forwards;
+    pointer-events: none;
+}
+
+.btn-lien {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: $graisse-moyenne;
+    color: $couleur-gris;
+    cursor: pointer;
+
+    &:hover {
+        color: $couleur-texte;
     }
 }

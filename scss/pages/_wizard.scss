@@ -1,0 +1,150 @@
+@use 'sass:map';
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.wizard {
+    animation: entree-droite .6s $courbe-sortie;
+
+    &__etape {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: $graisse-moyenne;
+        color: $couleur-gris;
+    }
+
+    &__sous-titre {
+        @include label;
+        margin: 12px 0 14px;
+    }
+
+    &__groupe {
+        margin-bottom: 40px;
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: $espace-s;
+        margin-top: 48px;
+
+        .btn {
+            margin-left: auto;
+        }
+
+        form {
+            margin: 0;
+        }
+    }
+
+    &__nombre {
+        display: block;
+        margin: $espace-m 0;
+        font-size: clamp(72px, 12vw, 160px);
+        font-weight: $graisse-grasse;
+        line-height: 1;
+        letter-spacing: -.04em;
+        color: $couleur-crea;
+    }
+}
+
+.besoins {
+    display: grid;
+
+    @include desktop {
+        @include grille(4);
+    }
+}
+
+.besoin {
+    position: relative;
+    cursor: pointer;
+
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    align-items: center;
+    gap: 4px $espace-s;
+    padding: $espace-xs 0;
+    border-bottom: $bordure;
+
+    @include desktop {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 0;
+        border-bottom: 0;
+    }
+
+    &__case {
+        @include cache-visuellement;
+    }
+
+    &__visuel {
+        position: relative;
+        grid-row: span 2;
+        aspect-ratio: 1;
+        background: $couleur-fond-clair;
+        outline: 3px solid transparent;
+        outline-offset: -3px;
+        transition: outline-color $duree-rapide, transform $duree $courbe-sortie;
+
+        @include desktop {
+            grid-row: auto;
+            aspect-ratio: 3 / 4;
+        }
+    }
+
+    @each $nom, $couleur in $couleurs-specialites {
+        &--#{$nom} &__visuel {
+            background: map.get($teintes-specialites, $nom);
+        }
+    }
+
+    &--complet &__visuel {
+        background: linear-gradient(135deg, $couleur-crea, $couleur-dev 55%, $couleur-market);
+    }
+
+    &:hover &__visuel {
+        transform: scale(.98);
+    }
+
+    &__coche {
+        position: absolute;
+        right: 6px;
+        bottom: 6px;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        background: $couleur-texte;
+        color: $couleur-blanc;
+        font-size: 12px;
+        transform: scale(0);
+        transition: transform .45s $courbe-sortie;
+
+        @include desktop {
+            top: 14px;
+            right: 14px;
+            bottom: auto;
+            width: 30px;
+            height: 30px;
+            font-size: 15px;
+        }
+    }
+
+    &:has(.besoin__case:checked) &__visuel {
+        outline-color: $couleur-texte;
+    }
+
+    &:has(.besoin__case:checked) &__coche {
+        transform: scale(1);
+    }
+
+    &:has(.besoin__case:focus-visible) &__visuel {
+        outline-color: $couleur-crea;
+    }
+
+    &__titre {
+        font-size: 18px;
+        font-weight: $graisse-moyenne;
+    }
+}

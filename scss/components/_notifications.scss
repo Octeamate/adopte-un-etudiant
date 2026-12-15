@@ -1,0 +1,29 @@
+@use '../abstracts/abstracts' as *;
+
+.toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 28px;
+    z-index: $z-toast;
+    width: fit-content;
+    margin-inline: auto;
+    padding: 16px 24px;
+    background: $couleur-texte;
+    color: $couleur-blanc;
+    font-size: 15px;
+    transform: translateY(160%);
+    transition: transform .6s $courbe-sortie;
+
+    &--visible {
+        transform: none;
+    }
+}
+
+.confetti {
+    position: fixed;
+    z-index: $z-confetti;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+}

@@ -1,0 +1,47 @@
+@use '../abstracts/abstracts' as *;
+
+.onglets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espace-xs $espace-m;
+    margin-bottom: $espace-l;
+
+    &__lien {
+        position: relative;
+        padding: 6px 0 10px;
+        font-size: $texte-menu;
+        color: $couleur-gris;
+        transition: color $duree-rapide;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: $couleur-texte;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform $duree $courbe-sortie;
+        }
+
+        &:hover,
+        &[aria-current] {
+            color: $couleur-texte;
+        }
+
+        &[aria-current]::after {
+            transform: scaleX(1);
+        }
+    }
+
+    &--petit {
+        gap: $espace-xs $espace-s;
+        margin-bottom: 0;
+
+        .onglets__lien {
+            font-size: 14px;
+        }
+    }
+}

@@ -1,0 +1,262 @@
+@use 'sass:map';
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.formulaire {
+    display: grid;
+    gap: 28px;
+    width: min(100%, $largeur-formulaire);
+}
+
+.champ {
+    position: relative;
+    display: grid;
+    gap: 6px;
+
+    &__label {
+        @include label;
+        transition: color $duree-rapide;
+    }
+
+    &__saisie {
+        width: 100%;
+        padding: 8px 0 14px;
+        border: 0;
+        border-bottom: $bordure;
+        border-radius: 0;
+        background: transparent;
+        font: inherit;
+        font-size: $texte-normal;
+        color: $couleur-texte;
+        resize: vertical;
+        outline: none;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 2px;
+        background: $couleur-texte;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform $duree $courbe-sortie;
+        pointer-events: none;
+    }
+
+    &:focus-within::after {
+        transform: scaleX(1);
+    }
+
+    &:focus-within .champ__label {
+        color: $couleur-texte;
+    }
+
+    &--fichier::after {
+        display: none;
+    }
+
+    &--fichier .champ__saisie {
+        border-bottom: 0;
+        font-size: 14px;
+    }
+}
+
+.alerte {
+    padding: 14px 18px;
+    border-left: 3px solid $couleur-texte;
+    background: $couleur-blanc;
+    font-size: 15px;
+
+    &--erreur {
+        border-color: $couleur-crea;
+        animation: secousse .4s;
+    }
+
+    &--succes {
+        border-color: $couleur-market;
+    }
+}
+
+.groupe {
+    margin: 0;
+    padding: 0;
+    border: 0;
+
+    &__titre {
+        @include label;
+        margin-bottom: 14px;
+        padding: 0;
+    }
+}
+
+.choix-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espace-xs $espace-m;
+}
+
+.choix {
+    position: relative;
+    cursor: pointer;
+
+    &__case {
+        @include cache-visuellement;
+    }
+
+    &__texte {
+        position: relative;
+        display: block;
+        padding: 6px 0 10px;
+        font-size: 18px;
+        color: $couleur-gris;
+        transition: color $duree-rapide;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: $couleur-texte;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform $duree $courbe-sortie;
+        }
+    }
+
+    &:hover &__texte,
+    &__case:checked + &__texte {
+        color: $couleur-texte;
+    }
+
+    &__case:checked + &__texte::after {
+        transform: scaleX(1);
+    }
+
+    &__case:focus-visible + &__texte {
+        outline: 2px solid $couleur-crea;
+        outline-offset: 2px;
+    }
+}
+
+.coche-liste {
+    display: grid;
+    gap: $espace-s;
+}
+
+.coche {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: $couleur-gris;
+    cursor: pointer;
+    transition: color $duree-rapide;
+
+    &__case {
+        @include cache-visuellement;
+    }
+
+    &__carre {
+        position: relative;
+        width: 18px;
+        height: 18px;
+        flex: none;
+        border: 1px solid $couleur-trait;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            background: $couleur-texte;
+            transform: scale(0);
+            transition: transform .4s $courbe-sortie;
+        }
+    }
+
+    @each $nom, $couleur in $couleurs-specialites {
+        &--#{$nom} .coche__carre::after {
+            background: $couleur;
+        }
+    }
+
+    &:has(.coche__case:checked) {
+        color: $couleur-texte;
+        font-weight: $graisse-moyenne;
+    }
+
+    &__case:checked + &__carre::after {
+        transform: scale(1);
+    }
+
+    &__case:focus-visible + &__carre {
+        outline: 2px solid $couleur-crea;
+        outline-offset: 2px;
+    }
+}
+
+.upload {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 120px;
+    background: $couleur-fond-clair;
+    cursor: pointer;
+    transition: background $duree-rapide;
+
+    @include desktop {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 5;
+    }
+
+    &:hover {
+        background: #E4DED5;
+    }
+
+    &__input {
+        @include cache-visuellement;
+    }
+
+    &:focus-within {
+        outline: 2px solid $couleur-crea;
+        outline-offset: 3px;
+    }
+
+    &__plus {
+        font-size: 34px;
+        font-weight: 300;
+        transition: transform $duree $courbe-sortie;
+    }
+
+    &:hover &__plus {
+        transform: rotate(90deg);
+    }
+
+    &__apercu {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        animation: entree-page .6s;
+    }
+
+    &__texte {
+        position: absolute;
+        left: calc(100% + 20px);
+        white-space: nowrap;
+        font-size: 15px;
+
+        @include desktop {
+            left: 0;
+            top: calc(100% + 8px);
+            font-size: $texte-petit;
+            color: $couleur-gris;
+        }
+    }
+}

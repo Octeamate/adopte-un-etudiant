@@ -1,0 +1,137 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.fiche {
+    display: grid;
+    gap: $espace-m;
+
+    @include desktop {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+        gap: clamp(32px, 7vw, 110px);
+        align-items: start;
+    }
+
+    &__photo {
+        @include pleine-largeur-mobile;
+        aspect-ratio: 390 / 460;
+
+        @include desktop {
+            aspect-ratio: 4 / 5;
+        }
+    }
+
+    &__nom {
+        margin-bottom: 18px;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $espace-xs 28px;
+        margin-bottom: 28px;
+        font-size: $texte-petit;
+        color: $couleur-gris;
+    }
+
+    &__bio {
+        max-width: 34em;
+        margin-bottom: $espace-l;
+        font-size: $texte-grand;
+    }
+
+    &__boutons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $espace-s;
+
+        @include desktop {
+            display: flex;
+        }
+
+        form {
+            margin: 0;
+            display: grid;
+        }
+    }
+
+    &__adopte {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: $espace-xs;
+        height: $hauteur-bouton;
+        color: $couleur-crea;
+        font-weight: $graisse-moyenne;
+    }
+
+    &__infos {
+        margin: 48px 0 0;
+        border-top: $bordure;
+    }
+
+    &__info {
+        display: grid;
+        grid-template-columns: 96px minmax(0, 1fr);
+        gap: $espace-s;
+        padding: 20px 0;
+        border-bottom: $bordure;
+
+        @include desktop {
+            grid-template-columns: 130px minmax(0, 1fr);
+        }
+
+        dt {
+            font-size: $texte-petit;
+            color: $couleur-gris;
+        }
+
+        dd {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        a {
+            font-weight: $graisse-moyenne;
+        }
+    }
+
+    &__externe {
+        display: inline-block;
+        transition: transform .4s $courbe-sortie;
+    }
+
+    a:hover &__externe {
+        transform: translate(3px, -3px);
+    }
+}
+
+.fiche-proprietaire {
+    margin-bottom: $espace-l;
+}
+
+.projets {
+    margin-top: $marge-section;
+
+    &__grille {
+        @include grille(2, 12px);
+
+        @include desktop {
+            @include grille(3);
+        }
+    }
+
+    &__projet {
+        margin: 0;
+    }
+
+    &__image {
+        aspect-ratio: 4 / 5;
+    }
+
+    &__titre {
+        margin: 12px 0 0;
+        font-size: 14px;
+        font-weight: $graisse-moyenne;
+    }
+}

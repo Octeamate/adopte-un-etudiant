@@ -1,0 +1,82 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.connexion {
+    display: grid;
+
+    @include desktop {
+        grid-template-columns: 1fr 1fr;
+        min-height: 70vh;
+        margin: calc(-1 * #{$marge-haut-page}) calc(-1 * #{$marge-page}) calc(-1 * #{$marge-bas-page});
+    }
+
+    &__visuel {
+        display: none;
+
+        @include desktop {
+            display: block;
+            background:
+                linear-gradient(to bottom, transparent 66%, $couleur-market 66%),
+                linear-gradient(to bottom, transparent 33%, $couleur-dev 33%),
+                #F9BCFF;
+        }
+    }
+
+    &__contenu {
+        display: grid;
+        align-content: center;
+        gap: $espace-l;
+
+        @include desktop {
+            padding: $espace-xl clamp(24px, 7vw, 100px);
+        }
+    }
+
+    &__lien {
+        margin: 0;
+        font-size: $texte-petit;
+        color: $couleur-gris;
+
+        a {
+            margin-left: 10px;
+            color: $couleur-texte;
+            font-weight: $graisse-moyenne;
+        }
+    }
+}
+
+.inscription {
+    display: grid;
+    gap: 40px;
+
+    @include desktop {
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 64px);
+        align-items: start;
+    }
+
+    &__colonne {
+        display: grid;
+        gap: 30px;
+    }
+
+    &__photo {
+        @include desktop {
+            margin-bottom: $espace-l;
+        }
+    }
+
+    .btn {
+        justify-self: start;
+
+        @media (max-width: $ecran-desktop - 1) {
+            width: 100%;
+        }
+    }
+}
+
+.erreurs {
+    display: grid;
+    gap: $espace-xs;
+    margin-bottom: $espace-l;
+}

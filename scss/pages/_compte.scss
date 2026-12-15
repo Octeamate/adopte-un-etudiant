@@ -1,0 +1,168 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.compte {
+    display: grid;
+    gap: $espace-m;
+
+    @include desktop {
+        grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+        gap: clamp(32px, 8vw, 140px);
+    }
+
+    &__identite {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        align-items: center;
+        gap: 2px 20px;
+
+        @include desktop {
+            display: block;
+        }
+    }
+
+    &__photo {
+        grid-row: span 2;
+        aspect-ratio: 88 / 104;
+
+        @include desktop {
+            aspect-ratio: 4 / 5;
+            margin-bottom: 22px;
+        }
+    }
+
+    &__nom {
+        margin: 0;
+        align-self: end;
+    }
+
+    &__tag {
+        align-self: start;
+
+        @include desktop {
+            margin-top: 8px;
+        }
+    }
+
+    &__titre {
+        display: none;
+
+        @include desktop {
+            display: block;
+        }
+    }
+}
+
+.ligne {
+    display: flex;
+    align-items: center;
+    gap: $espace-s;
+    padding: 22px 0;
+    border-bottom: $bordure;
+    font-size: $texte-grand;
+    transition: padding .45s $courbe-sortie;
+
+    &__chevron {
+        margin-left: auto;
+        font-size: 22px;
+        color: $couleur-gris;
+        transition: transform .45s $courbe-sortie, color $duree-rapide;
+    }
+
+    &--lien:hover {
+        padding-left: 10px;
+    }
+
+    &--lien:hover &__chevron {
+        transform: translateX(4px);
+        color: $couleur-texte;
+    }
+
+    .interrupteur {
+        width: 100%;
+    }
+}
+
+form.ligne {
+    margin: 0;
+}
+
+.compte-deconnexion {
+    margin-top: 36px;
+}
+
+.formulaire--fiche {
+    width: 100%;
+
+    @include desktop {
+        grid-template-columns: 1fr 1fr;
+        gap: 34px $espace-xl;
+    }
+
+    .champ--large,
+    .btn {
+        @include desktop {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .btn {
+        justify-self: start;
+    }
+}
+
+.fiche-photo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    &__image {
+        width: 88px;
+        aspect-ratio: 88 / 104;
+        flex: none;
+    }
+}
+
+.mes-projets {
+    display: grid;
+    gap: $marge-section;
+
+    @include desktop {
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+        gap: $espace-xl;
+        align-items: start;
+    }
+
+    &__grille {
+        @include grille(2, 12px);
+
+        @include desktop {
+            @include grille(3);
+        }
+    }
+
+    &__image {
+        aspect-ratio: 4 / 5;
+    }
+
+    &__bas {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: $espace-xs;
+        margin-top: 12px;
+        font-size: 14px;
+        font-weight: $graisse-moyenne;
+
+        form {
+            margin: 0;
+        }
+    }
+}
+
+.page-erreur {
+    display: grid;
+    justify-items: start;
+    gap: $espace-m;
+    padding: $marge-section 0;
+}

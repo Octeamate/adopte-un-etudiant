@@ -2,25 +2,51 @@ const carte = document.querySelector('#carte');
 const formulaire = document.querySelector('#choix-form');
 
 if (carte && formulaire) {
-    const SEUIL = 120;
-    let depart = 0;
+    const SEUIL = 110;
+    const tamponOui = carte.querySelector('.carte-swipe__tampon--oui');
+    const tamponNon = carte.querySelector('.carte-swipe__tampon--non');
+
+    let departX = 0;
+    let departY = 0;
     let distance = 0;
     let glisse = false;
+    let envoye = false;
 
     function choisir(choix) {
-        const bouton = formulaire.querySelector('button[value="' + choix + '"]');
-        const sortie = choix === 'adopter' ? window.innerWidth : -window.innerWidth;
+        if (envoye) return;
+        envoye = true;
 
-        carte.style.transition = 'transform 0.3s';
-        carte.style.transform = 'translateX(' + sortie + 'px) rotate(' + sortie / 20 + 'deg)';
+        const sens = choix === 'adopter' ? 1 : -1;
 
-        setTimeout(() => formulaire.requestSubmit(bouton), 250);
+        carte.classList.add('carte-swipe--partie');
+        carte.style.transform = `translate(${sens * 130}%, -6%) rotate(${sens * 24}deg)`;
+        (sens > 0 ? tamponOui : tamponNon).style.opacity = 1;
+
+        if (sens > 0) {
+            const bouton = formulaire.querySelector('button[value="adopter"]').getBoundingClientRect();
+            confettis(bouton.left + bouton.width / 2, bouton.top + bouton.height / 2);
+            notifier(carte.dataset.prenom + ' ajouté·e à ta sélection.');
+        }
+
+        const champ = document.createElement('input');
+        champ.type = 'hidden';
+        champ.name = 'choix';
+        champ.value = choix;
+        formulaire.appendChild(champ);
+
+        setTimeout(() => formulaire.submit(), 450);
     }
 
+    formulaire.addEventListener('submit', (event) => {
+        event.preventDefault();
+        choisir(event.submitter ? event.submitter.value : 'passer');
+    });
+
     carte.addEventListener('pointerdown', (event) => {
-        if (event.target.closest('a, button')) return;
+        if (envoye) return;
         glisse = true;
-        depart = event.clientX;
+        departX = event.clientX;
+        departY = event.clientY;
         distance = 0;
         carte.setPointerCapture(event.pointerId);
         carte.style.transition = 'none';
@@ -28,21 +54,29 @@ if (carte && formulaire) {
 
     carte.addEventListener('pointermove', (event) => {
         if (!glisse) return;
-        distance = event.clientX - depart;
-        carte.style.transform = 'translateX(' + distance + 'px) rotate(' + distance / 15 + 'deg)';
+        distance = event.clientX - departX;
+        const hauteur = (event.clientY - departY) * 0.4;
+
+        carte.style.transform = `translate(${distance}px, ${hauteur}px) rotate(${distance / 16}deg)`;
+
+        tamponOui.style.opacity = Math.max(0, distance / 120);
+        tamponNon.style.opacity = Math.max(0, -distance / 120);
     });
 
     function lacher() {
         if (!glisse) return;
         glisse = false;
+        carte.style.transition = '';
 
         if (distance > SEUIL) {
             choisir('adopter');
         } else if (distance < -SEUIL) {
             choisir('passer');
         } else {
-            carte.style.transition = 'transform 0.3s';
+            carte.style.transition = 'transform .5s cubic-bezier(.16, 1, .3, 1)';
             carte.style.transform = '';
+            tamponOui.style.opacity = 0;
+            tamponNon.style.opacity = 0;
         }
     }
 

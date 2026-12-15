@@ -1,0 +1,49 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.interrupteur {
+    display: flex;
+    align-items: center;
+    gap: $espace-s;
+    cursor: pointer;
+
+    &__case {
+        @include cache-visuellement;
+    }
+
+    &__bouton {
+        position: relative;
+        flex: none;
+        width: 46px;
+        height: 26px;
+        margin-left: auto;
+        border-radius: 13px;
+        background: $couleur-trait;
+        transition: background .35s;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: $couleur-blanc;
+            transition: transform .45s $courbe-sortie;
+        }
+    }
+
+    &__case:checked + &__bouton {
+        background: $couleur-texte;
+    }
+
+    &__case:checked + &__bouton::after {
+        transform: translateX(20px);
+    }
+
+    &__case:focus-visible + &__bouton {
+        outline: 2px solid $couleur-crea;
+        outline-offset: 3px;
+    }
+}

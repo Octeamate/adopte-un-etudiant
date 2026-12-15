@@ -35,13 +35,12 @@
     }
 
     &__photo {
-        @include ratio(390, 420);
+        @include pleine-largeur-mobile;
         order: -1;
-        margin: calc(-1 * #{$marge-haut-page}) calc(-1 * #{$marge-page}) 0;
+        aspect-ratio: 390 / 420;
 
         @include desktop {
             order: 0;
-            margin: 0;
             aspect-ratio: 4 / 5;
             max-height: 720px;
         }
@@ -51,7 +50,7 @@
 .specialites {
     display: grid;
     gap: $espace-l;
-    margin-top: clamp(56px, 8vw, 110px);
+    margin-top: $marge-section;
 
     @include desktop {
         @include grille(3);
@@ -63,10 +62,19 @@
     gap: 18px;
 
     &__image {
-        @include ratio(4, 3);
+        aspect-ratio: 4 / 3;
     }
 
     &__nom {
         font-size: 17px;
+        transition: transform .45s $courbe-sortie;
+    }
+
+    &:hover img {
+        transform: scale(1.06) !important;
+    }
+
+    &:hover &__nom {
+        transform: translateX(6px);
     }
 }

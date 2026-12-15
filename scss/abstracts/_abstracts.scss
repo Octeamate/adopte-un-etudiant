@@ -6,15 +6,21 @@ $couleur-gris:       #8A8780;
 $couleur-trait:      #DEDAD3;
 $couleur-blanc:      #FFFFFF;
 
-$couleur-crea:   #E02A88;   // rose
-$couleur-dev:    #1C4E6D;   // bleu
-$couleur-market: #50B9A8;   // turquoise
-$couleur-prune:  #71365E;   // survol du bouton rose
+$couleur-crea:   #E02A88;
+$couleur-dev:    #1C4E6D;
+$couleur-market: #50B9A8;
+$couleur-prune:  #71365E;
 
 $couleurs-specialites: (
     'creation':  $couleur-crea,
     'dev':       $couleur-dev,
     'marketing': $couleur-market,
+);
+
+$teintes-specialites: (
+    'creation':  #F9BCFF,
+    'dev':       #AACBE0,
+    'marketing': #A6D4C3,
 );
 
 // ---------- Typographie ----------
@@ -28,11 +34,14 @@ $interligne: 1.55;
 
 $texte-normal: 16px;
 $texte-petit:  13px;
+$texte-label:  11px;
 $texte-menu:   15px;
 $texte-intro:  clamp(16px, 1.4vw, 19px);
+$texte-grand:  clamp(17px, 1.5vw, 20px);
 
 $titre:         clamp(36px, 4.6vw, 56px);
 $titre-accueil: clamp(40px, 6.6vw, 88px);
+$titre-moyen:   clamp(22px, 2vw, 28px);
 
 // ---------- Espacements ----------
 $espace-xs: 8px;
@@ -44,16 +53,21 @@ $espace-xl: 56px;
 $marge-page:      clamp(20px, 6.6vw, 96px);
 $marge-haut-page: clamp(32px, 5vw, 64px);
 $marge-bas-page:  clamp(64px, 8vw, 120px);
+$marge-section:   clamp(56px, 8vw, 110px);
 
 // ---------- Mise en page ----------
 $largeur-max:            1440px;
+$hauteur-header-mobile:  70px;
 $hauteur-header-desktop: 88px;
 $hauteur-bande:          3px;
+$largeur-carte-swipe:    420px;
+$largeur-formulaire:     440px;
 
 // ---------- Boutons ----------
 $hauteur-bouton:       56px;
 $hauteur-bouton-petit: 44px;
 $arrondi:              2px;
+$arrondi-carte:        4px;
 $bordure:              1px solid $couleur-trait;
 
 // ---------- Écrans ----------
@@ -61,4 +75,15 @@ $ecran-tablette: 768px;
 $ecran-desktop:  901px;
 
 // ---------- Superposition ----------
-$z-header: 50;
+$z-menu:     40;
+$z-header:   50;
+$z-modale:   80;
+$z-toast:    90;
+$z-confetti: 95;
+
+// ---------- Animations ----------
+$courbe:        cubic-bezier(.65, 0, .35, 1);
+$courbe-sortie: cubic-bezier(.16, 1, .3, 1);
+$duree-rapide:  .3s;
+$duree:         .5s;
+$duree-lente:   .8s;

@@ -1,64 +1,79 @@
-<h1>Crée ton profil</h1>
+<h1 class="apparition">Crée ton profil</h1>
 
-<?php foreach ($erreurs as $erreur): ?>
-    <p role="alert"><strong><?= e($erreur) ?></strong></p>
-<?php endforeach; ?>
-
-<form method="post" action="?url=register" enctype="multipart/form-data">
-
-    <p>
-        <label for="photo">Photo (JPG, PNG ou WebP, 2 Mo max)</label><br>
-        <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
-    </p>
-
-    <p>
-        <label for="prenom">Prénom</label><br>
-        <input type="text" id="prenom" name="prenom" value="<?= e($student->getPrenom()) ?>" required>
-    </p>
-    <p>
-        <label for="nom">Nom</label><br>
-        <input type="text" id="nom" name="nom" value="<?= e($student->getNom()) ?>" required>
-    </p>
-    <p>
-        <label for="email">Adresse mail</label><br>
-        <input type="email" id="email" name="email" value="<?= e($student->getEmail()) ?>" required>
-    </p>
-    <p>
-        <label for="password">Mot de passe (8 caractères minimum)</label><br>
-        <input type="password" id="password" name="password" minlength="8" required>
-    </p>
-    <p>
-        <label for="portfolio">Portfolio (facultatif)</label><br>
-        <input type="url" id="portfolio" name="portfolio" value="<?= e($student->getPortfolio()) ?>" placeholder="https://behance.net/...">
-    </p>
-    <p>
-        <label for="cv">CV (facultatif, PDF, 5 Mo max)</label><br>
-        <input type="file" id="cv" name="cv" accept="application/pdf">
-    </p>
-
-    <fieldset>
-        <legend>Spécialité</legend>
-        <?php foreach ($student->getSpecialites() as $val => $texte): ?>
-            <label>
-                <input type="radio" name="specialite" value="<?= $val ?>"
-                    <?= $student->getSpecialite() === $val ? 'checked' : '' ?> required>
-                <?= $texte ?>
-            </label><br>
+<?php if ($erreurs !== []): ?>
+    <div class="erreurs">
+        <?php foreach ($erreurs as $erreur): ?>
+            <p class="alerte alerte--erreur" role="alert"><?= e($erreur) ?></p>
         <?php endforeach; ?>
-    </fieldset>
+    </div>
+<?php endif; ?>
 
-    <fieldset>
-        <legend>Je cherche</legend>
-        <?php foreach ($student->getContrats() as $val => $texte): ?>
-            <label>
-                <input type="radio" name="contrat" value="<?= $val ?>"
-                    <?= $student->getContrat() === $val ? 'checked' : '' ?> required>
-                <?= $texte ?>
-            </label>
-        <?php endforeach; ?>
-    </fieldset>
+<form method="post" action="?url=register" enctype="multipart/form-data" class="inscription">
 
-    <button type="submit">Créer mon profil →</button>
+    <div class="inscription__photo apparition">
+        <label class="upload" for="photo">
+            <input type="file" id="photo" name="photo" class="upload__input" accept="image/jpeg,image/png,image/webp" data-apercu="#apercu-photo">
+            <span class="upload__plus">+</span>
+            <img id="apercu-photo" class="upload__apercu" alt="" hidden>
+            <span class="upload__texte">Ta photo</span>
+        </label>
+    </div>
+
+    <div class="inscription__colonne apparition">
+        <div class="champ">
+            <label class="champ__label" for="prenom">Prénom</label>
+            <input class="champ__saisie" type="text" id="prenom" name="prenom" value="<?= e($student->getPrenom()) ?>" required>
+        </div>
+        <div class="champ">
+            <label class="champ__label" for="nom">Nom</label>
+            <input class="champ__saisie" type="text" id="nom" name="nom" value="<?= e($student->getNom()) ?>" required>
+        </div>
+        <div class="champ">
+            <label class="champ__label" for="email">E-mail La Manu</label>
+            <input class="champ__saisie" type="email" id="email" name="email" value="<?= e($student->getEmail()) ?>" required>
+        </div>
+        <div class="champ">
+            <label class="champ__label" for="password">Mot de passe (8 caractères min.)</label>
+            <input class="champ__saisie" type="password" id="password" name="password" minlength="8" required>
+        </div>
+        <div class="champ">
+            <label class="champ__label" for="portfolio">Portfolio (facultatif)</label>
+            <input class="champ__saisie" type="url" id="portfolio" name="portfolio" value="<?= e($student->getPortfolio()) ?>" placeholder="https://behance.net/...">
+        </div>
+        <div class="champ champ--fichier">
+            <label class="champ__label" for="cv">CV (facultatif, PDF, 5 Mo max)</label>
+            <input class="champ__saisie" type="file" id="cv" name="cv" accept="application/pdf">
+        </div>
+    </div>
+
+    <div class="inscription__colonne apparition">
+        <fieldset class="groupe">
+            <legend class="groupe__titre">Spécialité</legend>
+            <div class="coche-liste">
+                <?php foreach ($student->getSpecialites() as $val => $texte): ?>
+                    <label class="coche coche--<?= $val ?>">
+                        <input type="radio" name="specialite" value="<?= $val ?>" class="coche__case" <?= $student->getSpecialite() === $val ? 'checked' : '' ?> required>
+                        <span class="coche__carre"></span>
+                        <?= $texte ?>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </fieldset>
+
+        <fieldset class="groupe">
+            <legend class="groupe__titre">Je cherche</legend>
+            <div class="choix-liste">
+                <?php foreach ($student->getContrats() as $val => $texte): ?>
+                    <label class="choix">
+                        <input type="radio" name="contrat" value="<?= $val ?>" class="choix__case" <?= $student->getContrat() === $val ? 'checked' : '' ?> required>
+                        <span class="choix__texte"><?= $texte ?></span>
+                    </label>
+                <?php endforeach; ?>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn--noir">Créer mon profil <span class="fleche">→</span></button>
+
+        <p class="connexion__lien">Déjà un compte ? <a href="?url=login">Se connecter</a></p>
+    </div>
 </form>
-
-<p>Déjà un compte ? <a href="?url=login">Se connecter</a></p>

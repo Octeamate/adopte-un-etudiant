@@ -1,0 +1,106 @@
+@use '../abstracts/abstracts' as *;
+@use '../abstracts/mixins' as *;
+
+.filtres {
+    display: grid;
+    gap: $espace-s;
+    margin-bottom: $espace-l;
+
+    @include desktop {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $espace-m $espace-xl;
+    }
+
+    &__groupe {
+        display: grid;
+        gap: 4px;
+    }
+
+    &__titre {
+        @include label;
+        margin: 0;
+    }
+}
+
+.galerie {
+    columns: 2;
+    column-gap: 12px;
+
+    @include desktop {
+        columns: 4 260px;
+        column-gap: $espace-m;
+    }
+
+    &__vide {
+        color: $couleur-gris;
+    }
+}
+
+.tuile {
+    display: block;
+    break-inside: avoid;
+    margin: 0 0 22px;
+    cursor: pointer;
+
+    @include desktop {
+        margin-bottom: $espace-l;
+    }
+
+    &__image img {
+        height: auto;
+    }
+
+    &__voir {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        z-index: 3;
+        color: $couleur-blanc;
+        font-size: $texte-petit;
+        font-weight: $graisse-moyenne;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity .45s $courbe-sortie, transform .45s $courbe-sortie;
+    }
+
+    &__image::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: $couleur-texte;
+        opacity: 0;
+        transition: opacity $duree;
+        pointer-events: none;
+    }
+
+    &:hover &__image::before {
+        opacity: .3;
+    }
+
+    &:hover &__voir {
+        opacity: 1;
+        transform: none;
+    }
+
+    &:hover img {
+        transform: scale(1.05) !important;
+    }
+
+    &__legende {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    &__titre {
+        font-weight: $graisse-moyenne;
+    }
+
+    &__auteur {
+        color: $couleur-gris;
+    }
+}

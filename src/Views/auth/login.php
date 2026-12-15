@@ -1,19 +1,27 @@
-<h1>Connexion</h1>
+<section class="connexion">
+    <div class="connexion__visuel" aria-hidden="true"></div>
 
-<?php if ($erreur): ?>
-    <p role="alert"><strong><?= e($erreur) ?></strong></p>
-<?php endif; ?>
+    <div class="connexion__contenu">
+        <form method="post" action="?url=login" class="formulaire">
+            <h1 class="apparition">Connexion</h1>
 
-<form method="post" action="?url=login">
-    <p>
-        <label for="email">Adresse mail</label><br>
-        <input type="email" id="email" name="email" value="<?= e($email) ?>" required>
-    </p>
-    <p>
-        <label for="password">Mot de passe</label><br>
-        <input type="password" id="password" name="password" required>
-    </p>
-    <button type="submit">Se connecter</button>
-</form>
+            <?php if ($erreur): ?>
+                <p class="alerte alerte--erreur" role="alert"><?= e($erreur) ?></p>
+            <?php endif; ?>
 
-<p>Pas encore de compte ? <a href="?url=register">Créer mon profil</a></p>
+            <div class="champ apparition">
+                <label class="champ__label" for="email">Adresse mail</label>
+                <input class="champ__saisie" type="email" id="email" name="email" value="<?= e($email) ?>" placeholder="prenom.nom@lamanu.fr" autocomplete="username" required>
+            </div>
+
+            <div class="champ apparition">
+                <label class="champ__label" for="password">Mot de passe</label>
+                <input class="champ__saisie" type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn btn--noir btn--plein apparition">Se connecter</button>
+        </form>
+
+        <p class="connexion__lien">Pas encore de profil ? <a href="?url=register">Créer mon profil</a></p>
+    </div>
+</section>
