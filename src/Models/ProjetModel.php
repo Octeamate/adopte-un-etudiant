@@ -60,7 +60,7 @@ class ProjetModel
                 FROM projets
                 INNER JOIN students ON projets.student_id = students.id";
 
-        $conditions = ['students.visible = 1'];
+        $conditions = [];
         $parametres = [];
 
         if ($specialite !== null) {
@@ -78,7 +78,11 @@ class ProjetModel
             $parametres['niveau'] = $niveau;
         }
 
-        $sql .= ' WHERE ' . implode(' AND ', $conditions) . ' ORDER BY RAND()';
+        if (!empty($conditions)) {
+        $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+
+        $sql .= ' ORDER BY RAND()';
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($parametres);

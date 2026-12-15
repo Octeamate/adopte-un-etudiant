@@ -6,6 +6,7 @@
             <a href="?url=decouvrir" class="header__lien">Découvrir</a>
             <a href="?url=galerie" class="header__lien">Galerie</a>
             <a href="?url=selection" class="header__lien">Ma sélection</a>
+            <a href="?url=wizard" class="header__lien">Wizard</a>
 
             <?php if (student_id()): ?>
                 <a href="?url=compte" class="header__lien">Mon compte</a>

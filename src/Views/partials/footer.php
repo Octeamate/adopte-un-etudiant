@@ -6,6 +6,7 @@
             <a href="?url=decouvrir" class="footer__lien">Découvrir</a>
             <a href="?url=galerie" class="footer__lien">Galerie</a>
             <a href="?url=selection" class="footer__lien">Ma sélection</a>
+            <a href="?url=wizard" class="footer__lien">Wizard</a>
         </nav>
 
         <p class="footer__texte">Les talents Créa, Dev et Market de La Manu.</p>
