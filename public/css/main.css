@@ -1778,6 +1778,36 @@ a:hover .fiche__externe {
   font-weight: 500;
 }
 
+.resultats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+@media (min-width: 901px) {
+  .resultats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.resultat {
+  display: grid;
+  gap: 8px;
+}
+.resultat__photo {
+  aspect-ratio: 4/5;
+}
+.resultat__nom {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 500;
+}
+.resultat:hover img {
+  transform: scale(1.06) !important;
+}
+
 .connexion {
   display: grid;
 }

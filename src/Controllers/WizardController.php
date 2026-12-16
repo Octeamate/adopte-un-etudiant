@@ -56,7 +56,8 @@ class WizardController
                 $_SESSION['wizard']['contrat'] = $contrat;
 
                 render('wizard/resultats', [
-                    'nombreProfils' => $this->getNombreProfils()
+                    'titre'   => 'Wizard',
+                    'profils' => $this->getProfils()
                 ]);
                 return;
             }
@@ -68,14 +69,14 @@ class WizardController
         ]);
     }
 
-    private function getNombreProfils(): int
+    private function getProfils(): array
     {
         $wizard = new Wizard();
         $wizard->setBesoin($_SESSION['wizard']['besoin']);
         $wizard->setDemarrage($_SESSION['wizard']['demarrage']);
         $wizard->setContrat($_SESSION['wizard']['contrat']);
 
-        return $this->wizardModel->getNombreProfils($wizard);
+        return $this->wizardModel->getProfils($wizard);
     }
 
     public function retour(): void

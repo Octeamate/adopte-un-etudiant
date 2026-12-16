@@ -163,3 +163,31 @@
         font-weight: $graisse-moyenne;
     }
 }
+
+.resultats {
+    @include grille(2, 12px);
+    margin-top: $espace-l;
+
+    @include desktop {
+        @include grille(4);
+    }
+}
+
+.resultat {
+    display: grid;
+    gap: $espace-xs;
+
+    &__photo {
+        aspect-ratio: 4 / 5;
+    }
+
+    &__nom {
+        margin-top: 4px;
+        font-size: 17px;
+        font-weight: $graisse-moyenne;
+    }
+
+    &:hover img {
+        transform: scale(1.06) !important;
+    }
+}
