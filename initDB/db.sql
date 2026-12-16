@@ -11,7 +11,7 @@ CREATE TABLE students (
     nom VARCHAR(100) NOT NULL,
     photo VARCHAR(255),
     specialite ENUM('creation','dev','marketing') NOT NULL,
-    contrat ENUM('stage','alternance') NOT NULL,
+    contrat ENUM('stage','alternance','stage et alternance') NOT NULL,
     portfolio VARCHAR(255),
     cv VARCHAR(255),
     niveau ENUM('B1','B2'),

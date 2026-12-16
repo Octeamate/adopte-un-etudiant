@@ -11,7 +11,7 @@
 
             <div class="champ apparition">
                 <label class="champ__label" for="email">Adresse mail</label>
-                <input class="champ__saisie" type="email" id="email" name="email" value="<?= e($email) ?>" placeholder="prenom.nom@lamanu.fr" autocomplete="username" required>
+                <input class="champ__saisie" type="email" id="email" name="email" value="<?= e($email) ?>" placeholder="prenom.nom@exemple.fr" autocomplete="username" required>
             </div>
 
             <div class="champ apparition">

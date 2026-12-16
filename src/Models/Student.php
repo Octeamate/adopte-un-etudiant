@@ -15,6 +15,7 @@ class Student
     public const CONTRATS = [
         'stage'      => 'Stage',
         'alternance' => 'Alternance',
+        'stage et alternance' => 'Stage ou alternance',
     ];
     public const NIVEAUX = [
         'B1' => 'B1',

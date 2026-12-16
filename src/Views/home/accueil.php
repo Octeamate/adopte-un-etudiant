@@ -22,6 +22,8 @@
             <span class="carte-spe__image cadre-photo cadre-photo--<?= e($cle) ?>">
                 <?php if ($projets[$cle]): ?>
                     <img src="<?= e($projets[$cle]->getImage()) ?>" alt="<?= e($projets[$cle]->getTitre()) ?>">
+                <?php else: ?>
+                    <img src="img/wizard/<?= e($cle) ?>.jpg" alt="">
                 <?php endif; ?>
             </span>
             <span class="tag tag--<?= e($cle) ?> carte-spe__nom"><?= e($label) ?></span>

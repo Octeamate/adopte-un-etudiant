@@ -29,7 +29,7 @@
             <input class="champ__saisie" type="text" id="nom" name="nom" value="<?= e($student->getNom()) ?>" required>
         </div>
         <div class="champ">
-            <label class="champ__label" for="email">E-mail La Manu</label>
+            <label class="champ__label" for="email">E-mail</label>
             <input class="champ__saisie" type="email" id="email" name="email" value="<?= e($student->getEmail()) ?>" required>
         </div>
         <div class="champ">

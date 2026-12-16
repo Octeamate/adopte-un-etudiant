@@ -1701,6 +1701,7 @@ a:hover .fiche__externe {
   position: relative;
   grid-row: span 2;
   aspect-ratio: 1;
+  overflow: hidden;
   background: #ECE8E1;
   outline: 3px solid transparent;
   outline-offset: -3px;
@@ -1711,6 +1712,17 @@ a:hover .fiche__externe {
     grid-row: auto;
     aspect-ratio: 3/4;
   }
+}
+.besoin__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.besoin:hover .besoin__image {
+  transform: scale(1.06);
 }
 .besoin--creation .besoin__visuel {
   background: #F9BCFF;
@@ -1730,6 +1742,7 @@ a:hover .fiche__externe {
 .besoin__coche {
   position: absolute;
   right: 6px;
+  z-index: 2;
   bottom: 6px;
   display: grid;
   place-items: center;

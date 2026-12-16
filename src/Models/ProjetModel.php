@@ -69,7 +69,7 @@ class ProjetModel
         }
 
         if ($contrat !== null) {
-            $conditions[] = 'students.contrat = :contrat';
+            $conditions[] = "students.contrat IN (:contrat, 'stage et alternance')";
             $parametres['contrat'] = $contrat;
         }
 

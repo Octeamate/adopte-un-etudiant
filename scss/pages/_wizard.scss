@@ -78,10 +78,11 @@
         @include cache-visuellement;
     }
 
-    &__visuel {
+        &__visuel {
         position: relative;
         grid-row: span 2;
         aspect-ratio: 1;
+        overflow: hidden;
         background: $couleur-fond-clair;
         outline: 3px solid transparent;
         outline-offset: -3px;
@@ -91,6 +92,19 @@
             grid-row: auto;
             aspect-ratio: 3 / 4;
         }
+    }
+
+    &__image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform .8s $courbe-sortie;
+    }
+
+    &:hover &__image {
+        transform: scale(1.06);
     }
 
     @each $nom, $couleur in $couleurs-specialites {
@@ -110,6 +124,7 @@
     &__coche {
         position: absolute;
         right: 6px;
+        z-index: 2;
         bottom: 6px;
         display: grid;
         place-items: center;

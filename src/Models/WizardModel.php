@@ -29,9 +29,9 @@ class WizardModel
         }
 
         if ($wizard->getContrat() === 'stage') {
-            $sql .= " AND contrat IN ('stage', 'les_deux')";
+            $sql .= " AND contrat IN ('stage', 'stage et alternance')";
         } elseif ($wizard->getContrat() === 'alternance') {
-            $sql .= " AND contrat IN ('alternance', 'les_deux')";
+            $sql .= " AND contrat IN ('alternance', 'stage et alternance')";
         }
 
         $stmt = $this->db->prepare($sql);
